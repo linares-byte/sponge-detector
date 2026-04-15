@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h2 class="text-center">Sube un frame de Bob Esponja</h2>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="image" class="form-label">Selecciona una imagen:</label>
+                    <input type="file" class="form-control" name="image" accept="image/*" required>
+                </div>
+                <button type="submit" class="btn btn-sponge w-100">Identificar episodio</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

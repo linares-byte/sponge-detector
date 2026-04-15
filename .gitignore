@@ -1,0 +1,57 @@
+# Entorno virtual
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Django
+*.log
+db.sqlite3
+db.sqlite3-journal
+/media/
+/staticfiles/
+
+# Base de datos
+*.db
+*.sqlite3
+
+# Archivos de media 
+media/
+/media/
+
+# IDs de archivos temporales
+*.swp
+*.swo
+*~
+
+# Configuración local
+.env
+.venv
+.vscode/
+.idea/
+*.local.py
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Migraciones (opcional - algunos las suben, yo recomiendo subirlas)
+# core/migrations/__pycache__/
+# */migrations/__pycache__/
+
+# Archivos de backup
+*.bak
+*.backup

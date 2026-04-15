@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h3 class="mb-0">Eliminar Usuario</h3>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-danger">
+                    <strong>¡ADVERTENCIA!</strong> Esta acción es irreversible.
+                </div>
+                
+                <p>¿Estás seguro de eliminar al usuario <strong>"{{ user.username }}"</strong>?</p>
+                
+                <ul>
+                    <li>Email: {{ user.email|default:"No registrado" }}</li>
+                    <li>Rol: {% if user.is_staff %}Administrador{% else %}Usuario normal{% endif %}</li>
+                    <li>Fecha registro: {{ user.date_joined|date:"d/m/Y" }}</li>
+                </ul>
+                
+                <div class="alert alert-warning">
+                    <strong>Consecuencias:</strong>
+                    <ul class="mb-0">
+                        <li>Se eliminarán todas sus búsquedas</li>
+                        <li>Se eliminarán todos sus feedbacks</li>
+                        <li>No se pueden recuperar los datos</li>
+                    </ul>
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger">Eliminar usuario definitivamente</button>
+                        <a href="{% url 'user_list' %}" class="btn btn-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

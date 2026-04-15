@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="alert alert-success">
+    <h4> Episodio "{{ episode.title }}" procesado</h4>
+    <p>Se extrajeron {{ frames }} frames correctamente.</p>
+    
+    {% if has_segments %}
+    <div class="mt-3">
+        <h5> Segmentos creados:</h5>
+        <ul>
+            {% for seg_num, frame_count in segments.items %}
+            <li>Segmento {{ seg_num }}: {{ frame_count }} frames</li>
+            {% endfor %}
+        </ul>
+        <small class="text-muted">
+             El video se ha dividido automáticamente en {{ segments|length }} episodios separados.
+            Cada segmento ahora es un episodio independiente en la base de datos.
+        </small>
+    </div>
+    {% endif %}
+    
+    <div class="mt-3">
+        <a href="{% url 'upload_video' %}" class="btn btn-primary">Subir otro</a>
+        <a href="{% url 'episode_list' %}" class="btn btn-secondary">Ver episodios</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h3 class="mb-0"> Eliminar Cuenta</h3>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-danger">
+                    <strong>¡ADVERTENCIA!</strong> Esta acción es irreversible.
+                </div>
+                <p>Al eliminar tu cuenta:</p>
+                <ul>
+                    <li>Se eliminarán todas tus búsquedas</li>
+                    <li>Se eliminarán todos tus feedbacks</li>
+                    <li>Perderás acceso a tu historial</li>
+                    <li><strong>No se pueden recuperar los datos</strong></li>
+                </ul>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label>Escribe <strong>ELIMINAR</strong> para confirmar:</label>
+                        <input type="text" name="confirm" class="form-control" placeholder="ELIMINAR" required>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger">🗑️ Eliminar mi cuenta definitivamente</button>
+                        <a href="{% url 'perfil' %}" class="btn btn-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

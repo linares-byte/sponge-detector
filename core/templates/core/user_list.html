@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-users"></i> Gestión de Usuarios</h2>
+        <a href="{% url 'user_create' %}" class="btn btn-sponge">
+            <i class="fas fa-plus-circle"></i> Crear nuevo usuario
+        </a>
+    </div>
+    
+    <!-- Estadísticas rápidas -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-user-friends"></i> Total Usuarios</h5>
+                    <p class="card-text display-4">{{ total_users }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-warning">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-user-shield"></i> Administradores</h5>
+                    <p class="card-text display-4">{{ admin_count }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-user-check"></i> Usuarios Activos</h5>
+                    <p class="card-text display-4">{{ active_count }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Tabla de usuarios -->
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Usuario</th>
+                    <th>Email</th>
+                    <th>Rol</th>
+                    <th>Estado</th>
+                    <th>Fecha registro</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in page_obj %}
+                <tr class="{% if not user.is_active %}table-secondary{% endif %}">
+                    <td>{{ user.id }}</td>
+                    <td>
+                        {{ user.username }}
+                        {% if user == request.user %}
+                            <span class="badge bg-info"><i class="fas fa-user-tag"></i> Tú</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ user.email|default:"-" }}</td>
+                    <td>
+                        {% if user.is_staff %}
+                            <span class="badge bg-danger"><i class="fas fa-crown"></i> Administrador</span>
+                        {% else %}
+                            <span class="badge bg-secondary"><i class="fas fa-user"></i> Usuario</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if user.is_active %}
+                            <span class="badge bg-success"><i class="fas fa-circle"></i> Activo</span>
+                        {% else %}
+                            <span class="badge bg-danger"><i class="fas fa-circle-notch"></i> Desactivado</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ user.date_joined|date:"d/m/Y H:i" }}</td>
+                    <td>
+                        <div class="btn-group btn-group-sm" role="group">
+                            <a href="{% url 'user_edit' user.id %}" class="btn btn-warning" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a href="{% url 'user_toggle_active' user.id %}" class="btn {% if user.is_active %}btn-secondary{% else %}btn-success{% endif %}" title="{% if user.is_active %}Desactivar{% else %}Activar{% endif %}">
+                                {% if user.is_active %}
+                                    <i class="fas fa-lock"></i>
+                                {% else %}
+                                    <i class="fas fa-lock-open"></i>
+                                {% endif %}
+                            </a>
+                            {% if user != request.user %}
+                            <a href="{% url 'user_delete' user.id %}" class="btn btn-danger" title="Eliminar" onclick="return confirm('¿Estás seguro de eliminar a {{ user.username }}?')">
+                                <i class="fas fa-trash-alt"></i>
+                            </a>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center"><i class="fas fa-inbox"></i> No hay usuarios registrados</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- Paginación -->
+    {% if page_obj.has_other_pages %}
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+                <li class="page-item"><a class="page-link" href="?page=1"><i class="fas fa-angle-double-left"></i> Primera</a></li>
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}"><i class="fas fa-angle-left"></i> Anterior</a></li>
+            {% endif %}
+            
+            <li class="page-item active"><span class="page-link">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span></li>
+            
+            {% if page_obj.has_next %}
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Siguiente <i class="fas fa-angle-right"></i></a></li>
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Última <i class="fas fa-angle-double-right"></i></a></li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

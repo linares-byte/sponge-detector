@@ -1,0 +1,80 @@
+
+
+/* Clase base para todos los botones de la página */
+.btn-sponge {
+    display: inline-block;
+    padding: 12px 24px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    text-align: center;
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    border: none;
+}
+
+/* Botón Principal  */
+.btn-primary-sponge {
+    background-color: var(--color-bob);
+    color: var(--color-texto);
+    border: 3px solid #2C3E50;
+    box-shadow: 4px 4px 0px #2C3E50;
+}
+
+.btn-primary-sponge:hover {
+    transform: scale(1.05) rotate(2deg);
+    background-color: #ffe066;
+    box-shadow: 2px 2px 0px #2C3E50;
+}
+
+/* Botón de Acción  */
+.btn-action-sponge {
+    background-color: var(--color-patricio);
+    color: white;
+    border: 3px solid #2C3E50;
+    box-shadow: 4px 4px 0px #2C3E50;
+    text-shadow: 1px 1px 0px rgba(0,0,0,0.2);
+}
+
+.btn-action-sponge:hover {
+    transform: scale(1.05) rotate(-2deg);
+    filter: brightness(1.1);
+}
+
+
+
+.btn-sponge {
+    
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 15px 25px;
+    
+    
+    background-color: var(--color-bob);
+    color: #2C3E50;
+    
+    
+    border: 3px solid #2C3E50;
+    border-radius: 15px;
+    box-shadow: 0 6px 0px #2C3E50; 
+    
+    cursor: pointer;
+    transition: all 0.1s ease; 
+    outline: none;
+}
+
+
+.btn-sponge:hover {
+    background-color: #ffe066; 
+    transform: translateY(-2px); 
+    box-shadow: 0 8px 0px #2C3E50;
+}
+
+
+.btn-sponge:active {
+    transform: translateY(4px); 
+    box-shadow: 0 2px 0px #2C3E50; 
+}

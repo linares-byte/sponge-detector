@@ -1,0 +1,190 @@
+
+.main-header {
+    position: absolute; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000; 
+    background-color: transparent; 
+    padding: 20px 0;
+}
+
+.navbar-spongebob {
+    background-color: transparent;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+
+.logo-text {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    color: var(--color-bob);
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.5); 
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    align-items: center;
+}
+
+.nav-item {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.9);
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    transition: color 0.2s, transform 0.2s;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3); 
+}
+
+.nav-item:hover {
+    color: var(--color-patricio);
+    transform: translateY(-2px);
+}
+
+/* Botón de Logout */
+.btn-logout {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--border-radius);
+    color: white;
+    padding: 6px 18px;
+    font-family: 'Fredoka One', cursive;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.3s;
+}
+
+.btn-logout:hover {
+    background-color: #ff6b6b;
+    border-color: #ff6b6b;
+}
+
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px; 
+    text-decoration: none;
+}
+
+.logo-img {
+    height: 60px; 
+    width: auto;
+    
+    filter: drop-shadow(2px 2px 0px rgba(0,0,0,0.2)); 
+    transition: transform 0.3s ease;
+}
+
+.nav-logo:hover .logo-img {
+    transform: rotate(-5deg) scale(1.1); 
+}
+
+
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px; 
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+
+.nav-item {
+    font-family: 'Fredoka One', cursive; 
+    color: white; 
+    text-decoration: none;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+   
+    text-shadow: 2px 2px 0px #2C3E50; 
+    transition: all 0.3s ease;
+}
+
+.nav-item:hover {
+    color: var(--color-bob); 
+    transform: scale(1.1) rotate(-3deg); 
+    text-shadow: 3px 3px 0px #2C3E50;
+}
+
+
+.nav-item-outline {
+    font-family: 'Fredoka One', cursive;
+    color: var(--color-bob);
+    text-decoration: none;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    padding: 8px 15px;
+    border: 3px solid var(--color-bob); 
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.2); 
+    text-shadow: 2px 2px 0px #2C3E50;
+    box-shadow: 3px 3px 0px #2C3E50;
+    transition: all 0.3s ease;
+}
+
+.nav-item-outline:hover {
+    background: var(--color-bob);
+    color: #2C3E50;
+    text-shadow: none;
+    transform: scale(1.05);
+}
+
+/* El botón de Cerrar Sesión */
+.btn-logout {
+    background: none;
+    border: none;
+    font-family: 'Fredoka One', cursive;
+    color: var(--color-patricio);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0px #2C3E50;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.3s ease;
+}
+
+.btn-logout:hover {
+    color: #ff6b6b;
+    transform: translateY(-2px);
+}
+
+
+.dropdown-menu {
+    background-color: white !important; 
+    border: 3px solid #f9d71c; 
+    border-radius: 10px;
+}
+
+.dropdown-item {
+    font-family: 'Arial', sans-serif !important; 
+    color: #333 !important; 
+    text-shadow: none !important; 
+    font-weight: bold;
+    padding: 10px 20px;
+}
+
+.dropdown-item:hover {
+    background-color: #f9d71c !important;
+    color: #000 !important;
+}
+
+
+.dropdown-item i, .dropdown-item span {
+    text-shadow: none !important;
+}

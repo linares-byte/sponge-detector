@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="jumbotron text-center">
+    <h1 class="display-4"> Bienvenido a Sponge Detector</h1>
+    <p class="lead">Este es un proyecto de reconocimiento de episodios de Bob Esponja, en el cual podrás encontrar tu episodio favorito.</p>
+    
+    <a href="{% url 'search' %}" class="btn-sponge btn-primary-sponge">
+        ¡BUSCAR AHORA!
+    </a>
+</div>
+
+
+{% endblock %}

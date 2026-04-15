@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h2 class="text-center">Subir nuevo episodio</h2>
+            
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+            
+            <form method="post" enctype="multipart/form-data" id="episodeForm">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label>Temporada</label>
+                    <select name="season" id="id_season" class="form-control" required>
+                        <option value="">-- Selecciona temporada --</option>
+                        {% for season in seasons %}
+                            <option value="{{ season.number }}">Temporada {{ season.number }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label>Episodio</label>
+                    <select name="episode_number" id="id_episode" class="form-control" required disabled>
+                        <option value="">-- Primero elige temporada --</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label>Título (automático)</label>
+                    <input type="text" name="title" id="id_title" class="form-control" readonly required>
+                </div>
+                <div class="mb-3">
+                    <label>Video (MP4, AVI, etc.)</label>
+                    <input type="file" name="video" class="form-control" accept="video/*" required>
+                </div>
+                <button type="submit" class="btn btn-sponge w-100">Subir y extraer frames</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    const seasonSelect = document.getElementById('id_season');
+    const episodeSelect = document.getElementById('id_episode');
+    const titleInput = document.getElementById('id_title');
+    
+    seasonSelect.addEventListener('change', function() {
+        const season = this.value;
+        if (season) {
+            episodeSelect.disabled = true;
+            episodeSelect.innerHTML = '<option value="">Cargando episodios...</option>';
+            titleInput.value = '';
+            
+            fetch(`/ajax/episodes/?season=${season}`)
+                .then(response => response.json())
+                .then(data => {
+                    episodeSelect.innerHTML = '<option value="">-- Selecciona episodio --</option>';
+                    if (data.episodes && data.episodes.length > 0) {
+                        data.episodes.forEach(ep => {
+                            const option = document.createElement('option');
+                            option.value = ep.number;
+                            option.textContent = `${ep.number} - ${ep.title}`;
+                            option.dataset.title = ep.title;
+                            episodeSelect.appendChild(option);
+                        });
+                        episodeSelect.disabled = false;
+                    } else {
+                        episodeSelect.innerHTML = '<option value="">No hay episodios disponibles</option>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    episodeSelect.innerHTML = '<option value="">Error al cargar episodios</option>';
+                });
+        } else {
+            episodeSelect.disabled = true;
+            episodeSelect.innerHTML = '<option value="">-- Primero elige temporada --</option>';
+            titleInput.value = '';
+        }
+    });
+    
+    episodeSelect.addEventListener('change', function() {
+        const selected = this.options[this.selectedIndex];
+        titleInput.value = selected.dataset.title || '';
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h3 class="mb-0"> {{ episode.title }}</h3>
+            <div>
+                <a href="{% url 'episode_list' %}" class="btn btn-light btn-sm">← Volver</a>
+                <a href="{% url 'edit_episode' episode.id %}" class="btn btn-warning btn-sm">Editar</a>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <p><strong>Temporada:</strong> {{ episode.season }}</p>
+                    <p><strong>Episodio:</strong> {{ episode.episode_number }}</p>
+                    <p><strong>Segmento:</strong> {{ episode.segment }}</p>
+                    <p><strong>Total de frames:</strong> {{ frames.count }}</p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>Video:</strong></p>
+                    {% if episode.video %}
+                        <video width="100%" controls>
+                            <source src="{{ episode.video.url }}" type="video/mp4">
+                            Tu navegador no soporta video.
+                        </video>
+                    {% else %}
+                        <p class="text-muted">No hay video asociado</p>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <h4> Frames del episodio</h4>
+            <div class="row">
+                {% for frame in frames %}
+                <div class="col-md-3 mb-3">
+                    <div class="card h-100">
+                        <img src="{{ frame.image.url }}" class="card-img-top" alt="Frame minuto {{ frame.minute }}" style="height: 150px; object-fit: cover;">
+                        <div class="card-body text-center">
+                            <p class="card-text">
+                                <strong>Minuto:</strong> {{ frame.minute|floatformat:1 }}<br>
+                                <small class="text-muted">Hash: {{ frame.hash|slice:":8" }}...</small>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-warning">No hay frames para este episodio.</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

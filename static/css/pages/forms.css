@@ -1,0 +1,104 @@
+
+.card {
+    background-color: rgba(238, 220, 154, 0.9); 
+    border: 4px solid #3d2b22; 
+    border-radius: 20px;
+    box-shadow: 10px 10px 20px rgba(0,0,0,0.3);
+}
+
+.card h2 {
+    color: #a82e3c; 
+    text-shadow: 2px 2px 0px white;
+    margin-bottom: 25px;
+}
+
+
+.card {
+    background-color: rgba(238, 220, 154, 0.95);
+    border: 4px solid #3d2b22;
+    border-radius: 20px;
+    box-shadow: 10px 10px 20px rgba(0,0,0,0.3);
+    backdrop-filter: blur(2px);
+}
+
+.card h2 {
+    color: #a82e3c;
+    text-shadow: 2px 2px 0px rgba(255,255,255,0.8);
+    margin-bottom: 25px;
+    font-family: 'Fredoka One', cursive;
+}
+
+/* Estilos para inputs */
+.form-control, 
+.form-select {
+    background-color: #fff9e8;
+    border: 2px solid #3d2b22;
+    border-radius: 12px;
+    padding: 10px 15px;
+    font-family: 'Quicksand', sans-serif;
+    transition: all 0.3s;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #F5E050;
+    box-shadow: 0 0 0 3px rgba(245, 224, 80, 0.3);
+    outline: none;
+}
+
+.form-label {
+    font-weight: bold;
+    color: #3d2b22;
+    margin-bottom: 5px;
+    font-family: 'Fredoka One', cursive;
+}
+
+/* Alertas personalizadas */
+.alert {
+    border-radius: 15px;
+    border-left: 8px solid;
+    font-family: 'Quicksand', sans-serif;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    border-left-color: #28a745;
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    border-left-color: #ffc107;
+}
+
+/* Tablas */
+.table {
+    background-color: rgba(255,255,255,0.9);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.table thead {
+    background-color: #F5E050;
+    color: #3d2b22;
+}
+
+.table thead th {
+    font-family: 'Fredoka One', cursive;
+    border-bottom: 3px solid #3d2b22;
+}
+
+/* Badges */
+.badge {
+    font-family: 'Fredoka One', cursive;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+.bg-info {
+    background-color: #7CB9E8 !important;
+}
+
+.bg-secondary {
+    background-color: #95a5a6 !important;
+}

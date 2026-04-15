@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="font-cartoon text-dark">Administrar Episodios</h2>
+        <a href="{% url 'upload_video' %}" class="btn btn-sponge">+ Subir nuevo episodio</a>
+    </div>
+    
+    
+    <div class="table-responsive">
+        <table class="table table-hover align-middle shadow-sm bg-white rounded">
+            <thead class="table-dark">
+                <tr>
+                    <th>Temporada</th>
+                    <th>Episodio</th>
+                    <th>Segmento</th>
+                    <th>Título</th>
+                    <th>Frames</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for episode in episodes %}
+                <tr>
+                    <td>{{ episode.season }}</td>
+                    <td>{{ episode.episode_number }}</td>
+                    <td>
+                        {% if episode.segment > 1 %}
+                            <span class="badge bg-info">Segmento {{ episode.segment }}</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Principal</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ episode.title }}</td>
+                    <td>
+                        <span class="badge bg-primary">{{ episode.frame_set.count }} frames</span>
+                    </td>
+                    <td>
+                        <div class="btn-group" role="group">
+                            <a href="{% url 'view_episode' episode.id %}" class="btn btn-sm btn-info"> Ver</a>
+                            <a href="{% url 'edit_episode' episode.id %}" class="btn btn-sm btn-warning"> Editar</a>
+                            <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ episode.id }}">
+                                 Eliminar
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center py-5">
+                        <div class="alert alert-info d-inline-block px-5">
+                            No hay episodios subidos aún. 
+                            <a href="{% url 'upload_video' %}" class="alert-link">Sube tu primer episodio</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div> {% for episode in episodes %}
+    <div class="modal fade" id="deleteModal{{ episode.id }}" tabindex="-1" aria-labelledby="deleteModalLabel{{ episode.id }}" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content shadow-lg border-0">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title font-cartoon" id="deleteModalLabel{{ episode.id }}">Confirmar eliminación</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body bg-white text-dark py-4 text-center">
+                    <p class="fs-5">¿Estás seguro de eliminar <strong>"{{ episode.title }}"</strong>?</p>
+                    <p class="text-danger mb-0 mt-2">
+                        <strong>¡Advertencia!</strong> Se eliminarán permanentemente todos sus frames y archivos asociados.
+                    </p>
+                </div>
+                <div class="modal-footer bg-light justify-content-center">
+                    <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Cancelar</button>
+                    <a href="{% url 'delete_episode' episode.id %}" class="btn btn-danger px-4">Eliminar definitivamente</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<style>
+    
+    .modal {
+        background: rgba(0, 0, 0, 0.6); 
+    }
+    .modal-backdrop {
+        display: none; 
+    }
+    .modal-content {
+        background-color: #ffffff !important;
+        text-shadow: none !important;
+        border-radius: 15px;
+    }
+    .modal-body, .modal-header, .modal-footer {
+        text-shadow: none !important;
+        color: #333 !important;
+    }
+    .font-cartoon {
+        font-family: 'Fredoka One', cursive;
+    }
+</style>
+{% endblock %}
